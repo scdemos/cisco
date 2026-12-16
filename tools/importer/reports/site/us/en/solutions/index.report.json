@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.cisco.com/site/us/en/solutions/index.html",
+  "path": "site/us/en/solutions/index",
+  "timestamp": "2026-12-16T17:33:30.314Z",
+  "title": "Solutions for Technology, Industry, and Business Needs - Cisco",
+  "template": "cisco",
+  "blocks": [
+    "cisco-hero",
+    "cisco-columns",
+    "cisco-cards",
+    "cisco-cards",
+    "cisco-cards",
+    "cisco-cards",
+    "cisco-cards",
+    "cisco-cards"
+  ],
+  "importScript": "14e85d53965e"
+}

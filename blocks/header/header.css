@@ -988,3 +988,287 @@ body.nav-layout-rail {
     transform: translateX(-6px);
   }
 }
+
+/* ==========================================================================
+   Utility row (italic links in the nav's tools section): a slim row above the bar with the
+   utility links, sign-in and the market switcher (>= 1200px; in the drawer below that)
+   ========================================================================== */
+.header .header-utility {
+  display: none;
+}
+
+.header .header-drawer-actions .header-drawer-utility {
+  padding-block: var(--gap-2xs);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+@media (width >= 1200px) {
+  .header .header-utility {
+    display: block;
+    height: var(--utility-h);
+    background: var(--color-surface);
+  }
+
+  .header .header-utility-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gap-l);
+    width: min(100% - 2 * var(--gutter), var(--container-wide));
+    height: 100%;
+    margin-inline: auto;
+    font-size: var(--step-n1);
+  }
+
+  .header .header-utility-link:any-link,
+  .header .header-utility .header-signin:any-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-text-strong);
+    font-size: inherit;
+    font-weight: var(--weight-regular);
+    text-decoration: none;
+  }
+
+  .header .header-utility-link:hover,
+  .header .header-utility .header-signin:hover {
+    background: none;
+    text-decoration: underline;
+  }
+
+  .header .header-utility .chrome-market summary {
+    min-height: 0;
+    padding: 0;
+    font-weight: var(--weight-regular);
+  }
+
+  .header .header-utility .chrome-market summary:hover {
+    background: none;
+  }
+
+  .header .header-utility .chrome-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Grouped mega panel (a nav item whose sub-items have their own lists): group tabs on the
+   left, promos (or the chosen group's links) on the right
+   ========================================================================== */
+.header .header-mega-grouped .header-mega-inner {
+  grid-template-columns: minmax(14rem, 1fr) 3fr;
+  gap: 0;
+  width: 100%;
+  padding-block: 0;
+}
+
+.header .header-mega-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-2xs);
+  padding: var(--gap-xl) var(--gap-l) var(--gap-xl) max(var(--gutter), (100% * 4 - var(--container-wide)) / 4 + var(--gutter));
+  border-right: var(--border);
+}
+
+.header .header-mega-home:any-link {
+  margin-bottom: var(--gap-xs);
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+
+.header .header-mega-home:hover {
+  text-decoration: underline;
+}
+
+.header .header-mega-tab {
+  padding: var(--gap-2xs) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-strong);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.header .header-mega-tab:hover,
+.header .header-mega-tab[aria-selected='true'] {
+  color: var(--color-accent-text);
+}
+
+.header .header-mega-tab[aria-selected='true'] {
+  font-weight: var(--weight-semibold);
+}
+
+.header .header-mega-stage {
+  padding: var(--gap-xl) var(--gutter) var(--gap-2xl) var(--gap-xl);
+}
+
+.header .header-mega-promos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-xl);
+}
+
+.header .header-mega-promos[hidden],
+.header .header-mega-group[hidden] {
+  display: none;
+}
+
+.header .header-mega-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: var(--gap-s);
+}
+
+.header .header-mega-card p {
+  margin: 0 0 var(--gap-s);
+  color: var(--color-text);
+  font-size: var(--step-n1);
+}
+
+.header .header-mega-card .header-mega-card-title {
+  color: var(--color-text-strong);
+  font-size: var(--step-1);
+}
+
+.header .header-mega-card-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--color-accent-text);
+  font-size: var(--step-n1);
+  text-decoration: none;
+}
+
+.header .header-mega-card-cta .chrome-icon {
+  width: 0.9em;
+  height: 0.9em;
+  transform: rotate(-90deg);
+}
+
+.header .header-mega-group {
+  columns: 3 12rem;
+  column-gap: var(--gap-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header .header-mega-group li {
+  break-inside: avoid;
+}
+
+.header .header-mega-group a:any-link {
+  display: block;
+  padding: var(--gap-2xs) 0;
+  color: var(--color-text-strong);
+  text-decoration: none;
+}
+
+.header .header-mega-group a:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.header .header-drawer nav .header-drawer-group {
+  border: 0;
+}
+
+.header .header-drawer nav .header-drawer-group summary {
+  min-height: 2.5rem;
+  padding-block: var(--gap-2xs);
+  font-size: var(--step-0);
+  font-weight: var(--weight-medium);
+}
+
+.header .header-drawer nav .header-drawer-group ul {
+  margin: 0 0 var(--gap-xs) var(--gap-s);
+}
+
+/* ==========================================================================
+   Layout: stacked (metadata `nav-layout: stacked`)
+   Utility row, then the bar, then the announce bar below it; the header scrolls away with the
+   page (not sticky); nav items as plain text with an underline when open
+   ========================================================================== */
+header:has(> .header.nav-layout-stacked) {
+  position: relative;
+}
+
+.header.nav-layout-stacked .nav-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.header.nav-layout-stacked .header-announce {
+  order: 3;
+  background: var(--ink-900);
+  font-weight: var(--weight-semibold);
+}
+
+.header.nav-layout-stacked .header-announce-cta {
+  margin-left: 1em;
+}
+
+.header.nav-layout-stacked .header-bar {
+  border-bottom: 0;
+  background: var(--color-surface);
+  backdrop-filter: none;
+}
+
+.header.nav-layout-stacked .header-logo {
+  width: 4.5rem;
+  height: 2.5rem;
+}
+
+.header.nav-layout-stacked .header-nav-list {
+  gap: var(--gap-m);
+}
+
+.header.nav-layout-stacked .header-nav-trigger {
+  padding-inline: 0.25rem;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: var(--weight-regular);
+}
+
+.header.nav-layout-stacked .header-nav-trigger .chrome-icon {
+  display: none;
+}
+
+.header.nav-layout-stacked .header-nav-trigger:hover,
+.header.nav-layout-stacked .header-nav-trigger[aria-expanded='true'] {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.header.nav-layout-stacked .header-nav-trigger[aria-expanded='true'] {
+  font-weight: var(--weight-semibold);
+}
+
+.header.nav-layout-stacked .header-actions .header-cta:any-link {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-accent-text);
+  --btn-border: var(--color-accent-text);
+
+  margin-right: var(--gap-s);
+  font-size: var(--step-n1);
+}
+
+.header.nav-layout-stacked .header-theme {
+  display: none;
+}
+
+.header.nav-layout-stacked .header-mega {
+  border-top: var(--border);
+  box-shadow: var(--shadow-2);
+}

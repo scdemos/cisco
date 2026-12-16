@@ -27,10 +27,16 @@ function collectTabSections(currSection) {
   return tabDefs;
 }
 
+/** Tab sections that follow each other form one tab set; a page can have several. */
 function findTabGroups(main) {
   const sections = [...main.querySelectorAll('.section[data-tab-id]')]
     .filter((s) => !s.closest('.tabs-wrapper'));
-  return sections.length ? [sections] : [];
+  return sections.reduce((groups, section) => {
+    const last = groups[groups.length - 1];
+    if (last && last[last.length - 1].nextElementSibling === section) last.push(section);
+    else groups.push([section]);
+    return groups;
+  }, []);
 }
 
 function updateTabState(tabDefs, selectedId, tabButtons, tabPanels) {
@@ -165,6 +171,10 @@ function buildTabsFromSections(tabSections) {
 
   const tabsContainer = document.createElement('div');
   tabsContainer.className = 'section tabs';
+  /* the tab set keeps the section styles (e.g. ink, center) of its first tab section */
+  [...first.classList]
+    .filter((c) => !['section', 'tabs', 'will-reveal', 'revealed'].includes(c) && !c.endsWith('-container'))
+    .forEach((c) => tabsContainer.classList.add(c));
   parent.insertBefore(tabsContainer, first);
 
   const tabsUI = buildTabsUI(tabDefs, tabsContainer, first.id || '');

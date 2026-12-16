@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "url": "https://www.cisco.com/site/us/en/about/legal/privacy.html",
+  "path": "site/us/en/about/legal/privacy.html",
+  "timestamp": "2026-12-16T17:39:19.487Z",
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errorStack": "page.goto: Target page, context or browser has been closed\n    at processUrl (/home/node/.excat-marketplaces/excat-marketplace/excat/skills/excat-content-import/scripts/run-bulk-import.js:1089:20)\n    at async main (/home/node/.excat-marketplaces/excat-marketplace/excat/skills/excat-content-import/scripts/run-bulk-import.js:1520:22)",
+  "importScript": "14e85d53965e"
+}

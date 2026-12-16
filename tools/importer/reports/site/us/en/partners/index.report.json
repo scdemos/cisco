@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.cisco.com/site/us/en/partners/index.html",
+  "path": "site/us/en/partners/index",
+  "timestamp": "2026-12-16T17:36:37.791Z",
+  "title": "Cisco Partners Home - Cisco",
+  "template": "cisco",
+  "blocks": [
+    "cisco-hero",
+    "cisco-columns",
+    "cisco-columns",
+    "cisco-columns",
+    "cisco-cards"
+  ],
+  "importScript": "14e85d53965e"
+}

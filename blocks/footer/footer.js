@@ -113,7 +113,15 @@ function decorateLegal(block, sections) {
   const bottom = createTag('div', { class: 'footer-legal-bottom' }, [...stacks, ...extras]);
   if (bottom.children.length) inner.append(bottom);
 
-  block.classList.add('surface-ink');
+  /* `footer-style: inline`: social icons at the end of the link row, the legal links as one
+     wrapping row, the copyright last */
+  if (block.classList.contains('footer-style-inline')) {
+    const social = bottom.querySelector('.footer-social');
+    if (social) row.append(social);
+    if (copy.children.length) inner.append(copy);
+  }
+
+  if (!block.classList.contains('footer-style-light')) block.classList.add('surface-ink');
   block.append(inner);
 }
 
@@ -130,6 +138,9 @@ export default async function decorate(block) {
   /* optional alignment, e.g. `footer-align: center` */
   const align = getMetadata('footer-align').trim().toLowerCase();
   if (align === 'center') block.classList.add('footer-align-center');
+  /* optional style switches, e.g. `footer-style: light, inline` */
+  getMetadata('footer-style').toLowerCase().split(',').map((v) => v.trim()).filter(Boolean)
+    .forEach((v) => block.classList.add(`footer-style-${v.replace(/[^a-z0-9-]/g, '')}`));
   if (layout === 'legal') {
     block.textContent = '';
     decorateLegal(block, sections);

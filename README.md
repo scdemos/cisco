@@ -1,10 +1,10 @@
 Demo Project - Cloud Adoption
 
 ## Environments
-- Preview: https://main--demo--scdemos.aem.page/
-- Live: https://main--demo--scdemos.aem.live/
-- CDN (production): https://demo.bbird.live/
-- Authoring (DA): https://da.live/#/scdemos/demo
+- Preview: https://main--cisco--scdemos.aem.page/
+- Live: https://main--cisco--scdemos.aem.live/
+- Authoring (DA): https://da.live/#/scdemos/cisco
+- Customer site: https://www.cisco.com
 
 ## Create a customer demo (one command)
 

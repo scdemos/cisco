@@ -398,3 +398,59 @@ footer .footer.footer-no-top {
     margin-right: 0;
   }
 }
+
+/* ==========================================================================
+   Style switches (metadata `footer-style: light, inline`)
+   light: light sunken surface instead of the ink band.
+   inline (legal layout): social icons end the link row, legal links in one wrapping row, then
+   the copyright.
+   ========================================================================== */
+footer .footer.footer-style-light {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+
+.footer.footer-style-inline .footer-legal-row {
+  padding-bottom: var(--gap-m);
+  border-bottom: 0;
+}
+
+.footer.footer-style-inline .footer-legal-brand:empty {
+  display: none;
+}
+
+.footer.footer-style-inline .footer-legal-links a {
+  font-weight: var(--weight-regular);
+}
+
+.footer.footer-style-inline .footer-legal-bottom {
+  padding-top: 0;
+}
+
+.footer.footer-style-inline .footer-legal-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-2xs) var(--gap-l);
+  font-size: var(--step-n2);
+}
+
+.footer.footer-style-inline .footer-legal-stack a {
+  color: var(--color-text);
+  font-weight: var(--weight-regular);
+  text-decoration: none;
+}
+
+.footer.footer-style-inline .footer-legal-text {
+  padding-top: var(--gap-l);
+}
+
+.footer.footer-style-inline .footer-legal-copy {
+  margin: 0;
+  font-size: var(--step-n2);
+}
+
+@media (width >= 900px) {
+  .footer.footer-style-inline .footer-legal-row nav {
+    margin-right: auto;
+  }
+}

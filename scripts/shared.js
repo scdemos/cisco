@@ -16,14 +16,19 @@ export function withTimeout(promise, timeout, fallback = null) {
  */
 export function getMarket() {
   const { pathname } = window.location;
-  const m = pathname.match(/^(.*?)\/([a-z]{2})(?:\/|$)/);
+  /* /{region}/{lang}/ paths (e.g. /site/us/en/): two 2-letter segments in a row, the second is the
+     language and the market root includes both */
+  const regional = pathname.match(/^(.*?)\/([a-z]{2})\/([a-z]{2})(?:\/|$)/);
+  const m = regional
+    ? [regional[0], regional[1], regional[3], `/${regional[2]}`]
+    : pathname.match(/^(.*?)\/([a-z]{2})(?:\/|$)/);
   if (!m) {
     return {
       lang: 'en', root: '/en/', base: '', segments: pathname.split('/').filter(Boolean),
     };
   }
-  const [, base, lang] = m;
-  const root = `${base}/${lang}/`;
+  const [, base, lang, region = ''] = m;
+  const root = `${base}${region}/${lang}/`;
   return {
     lang, root, base, segments: pathname.slice(root.length).split('/').filter(Boolean),
   };
@@ -71,6 +76,18 @@ export function fragmentPaths(path) {
  * @param {string} path fragment path
  * @returns {Promise<{ path: string, html: string } | null>} the version found, or null
  */
+/**
+ * On the local dev server, pages imported into the workspace are previewed under /content/, and so
+ * are their fragments: try /content/<path> first there.
+ * @param {string[]} paths
+ * @returns {string[]}
+ */
+function withLocalPreview(paths) {
+  const { hostname, pathname } = window.location;
+  if (!/^(localhost|127\.0\.0\.1)$/.test(hostname) || !pathname.startsWith('/content/')) return paths;
+  return paths.flatMap((p) => (p.startsWith('/content/') ? [p] : [`/content${p}`, p]));
+}
+
 export async function fetchFragment(path) {
   const tryPath = async ([first, ...rest]) => {
     if (!first) return null;
@@ -79,7 +96,7 @@ export async function fetchFragment(path) {
     if (resp.ok) return { path: first, html: await resp.text() };
     return tryPath(rest);
   };
-  return tryPath(fragmentPaths(path));
+  return tryPath(withLocalPreview(fragmentPaths(path)));
 }
 
 let placeholdersPromise;

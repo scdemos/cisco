@@ -1,0 +1,20 @@
+{
+  "templates": [
+    {
+      "name": "cisco",
+      "description": "Cisco.com pages built from cds/muse components, mapped onto the base block library",
+      "urls": [],
+      "blocks": [
+        { "name": "cisco-hero", "instances": [".cds-c-text-overlay", ".cds-c-hero"] },
+        { "name": "cisco-carousel", "instances": [".cds-c-media-carousel"] },
+        { "name": "cisco-accordion", "instances": ["cds-features-accordion", ".cmp-accordion:not([data-x-tabbed])"] },
+        { "name": "cisco-columns", "instances": ["cds-styles.media-split"] },
+        { "name": "cisco-form", "instances": [".cds-c-eloqua-form__wrapper"] },
+        { "name": "cisco-cards", "instances": [".muse-card-group", ":not(.muse-card-group):has(> .muse-card__wrapper + .muse-card__wrapper)"] },
+        { "name": "cisco-logos", "instances": [".cds-c-image-list"] },
+        { "name": "cisco-tiles", "instances": [".muse-tile-group"] },
+        { "name": "cisco-stats", "instances": [".muse-l-grid:has(> .text [class*=muse-headline-display])"] }
+      ]
+    }
+  ]
+}

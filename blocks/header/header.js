@@ -101,7 +101,9 @@ export async function fetchChrome(name) {
   // keep the hash: `#_dnt` pins the default version in every market
   const metaUrl = meta && new URL(meta, window.location);
   const path = metaUrl ? `${metaUrl.pathname}${metaUrl.hash}` : `${getMarket().base}/fragments/${name}`;
-  const found = await fetchFragment(path);
+  /* a market without its own chrome falls back to the site default /fragments/<name> */
+  const found = await fetchFragment(path)
+    || (path !== `/fragments/${name}` ? await fetchFragment(`/fragments/${name}`) : null);
   if (!found) return [];
   const wrapper = document.createElement('div');
   wrapper.innerHTML = found.html;
@@ -250,15 +252,35 @@ function parseNav(section) {
     const a = li.querySelector(':scope > a, :scope > p > a, :scope > strong > a');
     const label = a ? a.textContent.trim() : li.firstChild?.textContent.trim();
     const links = [];
-    let promo = null;
+    const groups = [];
+    const promos = [];
     li.querySelectorAll(':scope > ul > li, :scope > ol > li').forEach((sub) => {
+      /* a sub-item with its own list is a group (tab) of links: label, then the links */
+      const nested = sub.querySelector(':scope > ul, :scope > ol');
+      if (nested) {
+        const own = sub.querySelector(':scope > a, :scope > p > a, :scope > strong > a');
+        const clone = sub.cloneNode(true);
+        clone.querySelectorAll('ul, ol').forEach((n) => n.remove());
+        groups.push({
+          label: clone.textContent.replace(/\s+/g, ' ').trim(),
+          href: own ? authoredHref(own) : '',
+          links: [...nested.querySelectorAll(':scope > li')].map((g) => g.querySelector('a')).filter(Boolean)
+            .map((l) => ({ label: l.textContent.trim(), href: authoredHref(l) })),
+        });
+        return;
+      }
       const link = sub.querySelector('a');
       if (!link) return;
       const item = {
         label: link.textContent.trim(), href: authoredHref(link), desc: trailingText(sub),
       };
-      if (link.closest('strong')) promo = item;
-      else links.push(item);
+      if (link.closest('strong')) {
+        const img = sub.querySelector('img');
+        const cta = [...sub.querySelectorAll('a')].find((x) => x !== link && !x.closest('strong'));
+        promos.push({
+          ...item, img: img?.getAttribute('src') || '', alt: img?.getAttribute('alt') || '', cta: cta?.textContent.trim() || '',
+        });
+      } else links.push(item);
     });
     return {
       id: `${i}-${(label || 'menu').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
@@ -266,7 +288,9 @@ function parseNav(section) {
       href: a ? authoredHref(a) : '',
       intro: trailingText(li),
       links,
-      promo,
+      groups,
+      promos,
+      promo: promos[promos.length - 1] || null,
       art: PROMO_ART[i % PROMO_ART.length],
       railIcon: railIconName(li),
     };
@@ -276,7 +300,7 @@ function parseNav(section) {
 function isActive(item) {
   const path = window.location.pathname;
   const { root } = getMarket();
-  const prefixes = [item.href, ...item.links.map((l) => l.href)]
+  const prefixes = [item.href, ...item.links.map((l) => l.href), ...item.groups.flatMap((g) => g.links.map((l) => l.href))]
     .filter((p) => p && p.startsWith(root))
     .map((p) => {
       const seg = p.slice(root.length).split(/[/#?]/)[0];
@@ -302,6 +326,58 @@ function buildAnnounce(section) {
   target.append(...content.childNodes);
   bar.append(target);
   return bar;
+}
+
+/**
+ * Grouped mega panel: a column of group tabs (with the overview link on top) and a stage that
+ * shows the promos until a group is chosen, then that group's links.
+ * @param {object} item parsed nav item with groups and promos
+ * @param {Record<string,string>} labels
+ * @returns {HTMLElement}
+ */
+function buildGroupedMega(item, labels) {
+  const inner = createTag('div', { class: 'header-mega-inner' });
+  const side = createTag('div', { class: 'header-mega-side', role: 'tablist', 'aria-orientation': 'vertical' });
+  if (item.href) {
+    side.append(createTag('a', { class: 'header-mega-home', href: item.href }, item.intro || `${item.label} ${labels.home || 'Home'}`));
+  }
+  const stage = createTag('div', { class: 'header-mega-stage' });
+  const promos = createTag('div', { class: 'header-mega-promos' });
+  item.promos.forEach((p) => {
+    const card = createTag('div', { class: 'header-mega-card' });
+    if (p.img) card.append(createTag('img', { src: p.img, alt: p.alt, loading: 'lazy' }));
+    card.append(createTag('p', { class: 'header-mega-card-title' }, p.label));
+    if (p.desc) card.append(createTag('p', {}, p.desc));
+    const cta = createTag('a', { class: 'header-mega-card-cta', href: p.href }, p.cta || p.label);
+    cta.insertAdjacentHTML('beforeend', icon('chevron', 'chrome-icon-next'));
+    card.append(cta);
+    promos.append(card);
+  });
+  stage.append(promos);
+  const tabs = [];
+  item.groups.forEach((g, gi) => {
+    const id = `mega-${item.id}-g${gi}`;
+    const tab = createTag('button', {
+      class: 'header-mega-tab', type: 'button', role: 'tab', 'aria-selected': 'false', 'aria-controls': id,
+    }, g.label);
+    const list = createTag('ul', {
+      class: 'header-mega-group', id, role: 'tabpanel', hidden: '',
+    });
+    g.links.forEach((l) => list.append(createTag('li', {}, createTag('a', { href: l.href }, l.label))));
+    tab.addEventListener('click', () => {
+      tabs.forEach(([t, panel]) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        panel.hidden = !on;
+      });
+      promos.hidden = true;
+    });
+    tabs.push([tab, list]);
+    side.append(tab);
+    stage.append(list);
+  });
+  inner.append(side, stage);
+  return inner;
 }
 
 function closeOnEscape(container, close, focusTarget) {
@@ -368,7 +444,7 @@ export default async function decorate(block) {
   items.forEach((item) => {
     const li = createTag('li');
     /* an item with no sub-links (and no promo) is a plain link, not an empty dropdown */
-    if (!item.links.length && !item.promo && item.href) {
+    if (!item.links.length && !item.groups.length && !item.promo && item.href) {
       const link = createTag('a', { class: 'header-nav-trigger', href: item.href }, item.label);
       if (rail) link.prepend(buildRailIcon(item.railIcon, item.label));
       if (isActive(item)) link.setAttribute('aria-current', 'true');
@@ -385,6 +461,13 @@ export default async function decorate(block) {
     if (isActive(item)) btn.setAttribute('aria-current', 'true');
 
     const panel = createTag('div', { class: 'header-mega', id: `mega-${item.id}`, hidden: '' });
+    if (item.groups.length) {
+      panel.classList.add('header-mega-grouped');
+      panel.append(buildGroupedMega(item, labels));
+      li.append(btn, panel);
+      navList.append(li);
+      return;
+    }
     const panelInner = createTag('div', { class: 'header-mega-inner' });
     const intro = createTag('div', { class: 'header-mega-intro' }, [
       createTag('p', { class: 'header-mega-title' }, item.label),
@@ -426,10 +509,14 @@ export default async function decorate(block) {
   let signIn = null;
   let searchLink = null;
   const authLinks = [];
+  const utility = [];
   toolsSec?.querySelectorAll('a').forEach((a) => {
     if (a.closest('ul')) return;
     const label = a.textContent.trim();
-    if (a.closest('strong')) {
+    if (a.closest('em')) {
+      /* _italic_ links are utility links, shown in a row above the bar */
+      utility.push(createTag('a', { class: 'header-utility-link', href: authoredHref(a) }, label));
+    } else if (a.closest('strong')) {
       ctas.push(createTag('a', { class: 'button primary header-cta', href: authoredHref(a) }, label));
     } else if (/\.json(\?|$)/.test(a.getAttribute('href') || '')) {
       /* a link to a sheet is What's new: a button that opens its latest rows in a dialog */
@@ -520,13 +607,24 @@ export default async function decorate(block) {
   if (rail && searchLink) inner.append(buildRailSearch(searchLink));
   inner.append(actions);
   bar.append(inner);
+  if (utility.length) {
+    /* utility row: the utility links, then sign-in and the market switcher move up from the bar */
+    const row = createTag('div', { class: 'header-utility' });
+    const rowInner = createTag('div', { class: 'header-utility-inner' }, utility);
+    const signInEl = actions.querySelector('.header-signin');
+    if (signInEl) rowInner.append(signInEl);
+    if (market) rowInner.append(market);
+    row.append(rowInner);
+    wrapper.append(row);
+    block.classList.add('has-utility');
+  }
   wrapper.append(bar);
 
   /* mobile drawer */
   const drawer = createTag('div', { class: 'header-drawer', id: 'header-drawer', hidden: '' });
   const drawerNav = createTag('nav', { 'aria-label': primaryLabel });
   items.forEach((item) => {
-    if (!item.links.length && !item.promo && item.href) {
+    if (!item.links.length && !item.groups.length && !item.promo && item.href) {
       drawerNav.append(createTag('a', { class: 'header-drawer-link', href: item.href }, item.label));
       return;
     }
@@ -538,6 +636,15 @@ export default async function decorate(block) {
     if (item.href) ul.append(createTag('li', {}, createTag('a', { href: item.href }, `${labels.overview || 'Explore'} ${item.label}`)));
     [...item.links, ...(item.promo ? [item.promo] : [])].forEach((l) => {
       ul.append(createTag('li', {}, createTag('a', { href: l.href }, l.label)));
+    });
+    item.groups.forEach((g) => {
+      const sub = createTag('details', { class: 'header-drawer-group' });
+      const subSummary = createTag('summary', {}, g.label);
+      subSummary.insertAdjacentHTML('beforeend', icon('chevron'));
+      const subList = createTag('ul');
+      g.links.forEach((l) => subList.append(createTag('li', {}, createTag('a', { href: l.href }, l.label))));
+      sub.append(subSummary, subList);
+      ul.append(createTag('li', {}, sub));
     });
     details.append(summary, ul);
     drawerNav.append(details);
@@ -552,6 +659,7 @@ export default async function decorate(block) {
     authLinks.push(a);
     drawerActions.append(a);
   }
+  utility.forEach((u) => drawerActions.append(createTag('a', { class: 'header-drawer-utility', href: u.getAttribute('href') }, u.textContent)));
   if (signIn) wireAuth(authLinks);
   const drawerMarket = buildMarketSwitcher(toolsSec?.querySelector('ul'), labels, 'header-drawer-market');
   drawer.append(drawerNav, drawerActions);

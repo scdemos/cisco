@@ -129,9 +129,10 @@
         "promo",
         "promo ink",
         "promo wide",
-        "logos"
+        "logos",
+        "icons"
       ],
-      "use": "default = image grid; links = cards for authored page links (title, image, description from the query index); tiles = icon tiles; stories = lead story + grid; cover = one wide feature card; tiers = one row per plan with an optional badge line; bento = mixed-size grid; panel = one raised panel with hairline-separated cells (capabilities, ESG, news; with or without images); cols-2 / cols-4 set the columns; emphasis = larger headings (contact cards); text = text-only tiles; list = rows with date/title/author byline (paragraph with headshot picture) + thumbnail; switchable adds a grid/list toggle (JS); stats = big figures; promo = image + text feature tile (ink = dark, wide = one per row); logos = partner/membership logo wall"
+      "use": "default = image grid; links = cards for authored page links (title, image, description from the query index); tiles = icon tiles; stories = lead story + grid; cover = one wide feature card; tiers = one row per plan with an optional badge line; bento = mixed-size grid; panel = one raised panel with hairline-separated cells (capabilities, ESG, news; with or without images); cols-2 / cols-4 set the columns; emphasis = larger headings (contact cards); text = text-only tiles; list = rows with date/title/author byline (paragraph with headshot picture) + thumbnail; switchable adds a grid/list toggle (JS); stats = big figures; promo = image + text feature tile (ink = dark, wide = one per row); logos = partner/membership logo wall; icons = small pictogram image above the text (contact options, feature lists)"
     },
     "columns": {
       "variants": [
@@ -224,9 +225,10 @@
     "carousel": {
       "level": 5,
       "variants": [
-        "autoplay"
+        "autoplay",
+        "stories"
       ],
-      "use": "rotating hero/promo slides with prev/next arrows, dots (progress pill when autoplay), keyboard + reduced-motion support. Each row = image cell | content cell.",
+      "use": "rotating hero/promo slides with prev/next arrows, dots (progress pill when autoplay), keyboard + reduced-motion support. Each row = image cell | content cell.; stories = compact slide headings and shorter slides under a section heading (customer stories)",
       "baseCandidate": true
     },
     "campaign": {
@@ -295,6 +297,15 @@
     "journey-steps": {
       "variants": [],
       "use": "Studio: one row per demo step (title + page link, talk track, capabilities)"
+    },
+    "accordion": {
+      "level": 5,
+      "variants": [
+        "media"
+      ],
+      "use": "authored accordion: one row per item, title | content; media = one open item at a time with its picture beside the list from 900px (feature/outcome lists)",
+      "contentModel": "rows: title cell | content cell (text, lists, links; media: one picture)",
+      "baseCandidate": true
     }
   },
   "templates": {
@@ -358,6 +369,21 @@
     "login-label / logout-label": {
       "level": 0,
       "use": "metadata overrides for auth link text"
+    },
+    "nav-layout: stacked": {
+      "level": 6,
+      "use": "utility row (italic links in the nav tools section, plus sign-in and market) above the bar, announce bar below the bar, header not sticky",
+      "baseCandidate": true
+    },
+    "grouped mega menu": {
+      "level": 6,
+      "use": "a nav item whose sub-items have their own lists: group tabs on the left, promo cards (strong link + picture + text + second link as CTA) on the right until a group is chosen",
+      "baseCandidate": true
+    },
+    "footer-style: light, inline": {
+      "level": 6,
+      "use": "with footer-layout legal: light surface; social icons end the link row, legal links as one wrapping row, copyright last",
+      "baseCandidate": true
     }
   },
   "baseContentMarkers": {
