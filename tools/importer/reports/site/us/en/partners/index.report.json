@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/partners/index.html",
   "path": "site/us/en/partners/index",
-  "timestamp": "2026-12-17T08:35:29.499Z",
+  "timestamp": "2026-12-17T13:24:53.336Z",
   "title": "Cisco Partners Home - Cisco",
   "template": "cisco",
   "blocks": [
@@ -12,5 +12,5 @@
     "cisco-columns",
     "cisco-cards"
   ],
-  "importScript": "5a10475a91f4"
+  "importScript": "27319ae820e4"
 }

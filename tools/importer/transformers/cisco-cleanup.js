@@ -35,6 +35,19 @@ export default function transform(hookName, element, payload) {
       host.replaceWith(p);
     });
     element.querySelectorAll('a[href]').forEach((a) => a.setAttribute('href', demoHref(a.getAttribute('href'))));
+    // headings descend one level at a time (the source skips levels, e.g. H3 → H5)
+    let last = 0;
+    element.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => {
+      const level = Number(h.tagName[1]);
+      const want = Math.min(level, last + 1);
+      if (want !== level) {
+        const n = document.createElement(`h${want}`);
+        [...h.attributes].forEach((at) => n.setAttribute(at.name, at.value));
+        n.append(...h.childNodes);
+        h.replaceWith(n);
+      }
+      last = want;
+    });
     // empty wrappers left behind
     element.querySelectorAll('p, span, li, ul, ol').forEach((n) => { if (!n.textContent.trim() && !n.querySelector('img, picture')) n.remove(); });
     // tracking pixels and decorative textures

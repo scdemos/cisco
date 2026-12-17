@@ -21,10 +21,14 @@ export default function transform(hookName, element, payload) {
     return false;
   });
   // sections that repeat across pages are authored once as a fragment and placed with a link
-  const REPEATS = { 'start your transformation journey': '/fragments/start-your-transformation-journey' };
+  // matched on the whole text, so a different section under the same heading stays inline
+  const REPEATS = [{
+    text: 'start your transformation journey unlock the expertise and resources to help you succeed. connect with a cisco representative or find partners to deliver your business outcomes. contact cisco work with our partners',
+    path: '/fragments/start-your-transformation-journey',
+  }];
   sections.forEach((sec) => {
-    const h = sec.querySelector('h2');
-    const path = h && REPEATS[h.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
+    const text = sec.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+    const path = REPEATS.find((r) => r.text === text)?.path;
     if (!path || !payload.params) return;
     const frag = document.createElement('div');
     frag.append(...[...sec.childNodes].map((n) => n.cloneNode(true)));

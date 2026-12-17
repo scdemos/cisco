@@ -379,6 +379,18 @@ var CustomImportScript = (() => {
         host.replaceWith(p);
       });
       element.querySelectorAll("a[href]").forEach((a) => a.setAttribute("href", demoHref(a.getAttribute("href"))));
+      let last = 0;
+      element.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => {
+        const level = Number(h.tagName[1]);
+        const want = Math.min(level, last + 1);
+        if (want !== level) {
+          const n = document.createElement(`h${want}`);
+          [...h.attributes].forEach((at) => n.setAttribute(at.name, at.value));
+          n.append(...h.childNodes);
+          h.replaceWith(n);
+        }
+        last = want;
+      });
       element.querySelectorAll("p, span, li, ul, ol").forEach((n) => {
         if (!n.textContent.trim() && !n.querySelector("img, picture")) n.remove();
       });
@@ -410,10 +422,14 @@ var CustomImportScript = (() => {
       sec.remove();
       return false;
     });
-    const REPEATS = { "start your transformation journey": "/fragments/start-your-transformation-journey" };
+    const REPEATS = [{
+      text: "start your transformation journey unlock the expertise and resources to help you succeed. connect with a cisco representative or find partners to deliver your business outcomes. contact cisco work with our partners",
+      path: "/fragments/start-your-transformation-journey"
+    }];
     sections.forEach((sec) => {
-      const h = sec.querySelector("h2");
-      const path = h && REPEATS[h.textContent.replace(/\s+/g, " ").trim().toLowerCase()];
+      var _a;
+      const text = sec.textContent.replace(/\s+/g, " ").trim().toLowerCase();
+      const path = (_a = REPEATS.find((r) => r.text === text)) == null ? void 0 : _a.path;
       if (!path || !payload.params) return;
       const frag = document.createElement("div");
       frag.append(...[...sec.childNodes].map((n) => n.cloneNode(true)));

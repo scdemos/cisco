@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/products/networking/switches/index.html",
   "path": "site/us/en/products/networking/switches/index",
-  "timestamp": "2026-12-17T08:37:58.137Z",
+  "timestamp": "2026-12-17T13:27:23.123Z",
   "title": "Network Switches - Cisco",
   "template": "cisco",
   "blocks": [
@@ -18,5 +18,5 @@
     "cisco-cards",
     "cisco-cards"
   ],
-  "importScript": "5a10475a91f4"
+  "importScript": "27319ae820e4"
 }

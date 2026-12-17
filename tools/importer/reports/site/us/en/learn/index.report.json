@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/learn/index.html",
   "path": "site/us/en/learn/index",
-  "timestamp": "2026-12-17T08:33:35.443Z",
+  "timestamp": "2026-12-17T13:22:41.576Z",
   "title": "Learning Resources - Cisco",
   "template": "cisco",
   "blocks": [
@@ -13,5 +13,5 @@
     "cisco-cards",
     "cisco-cards"
   ],
-  "importScript": "5a10475a91f4"
+  "importScript": "27319ae820e4"
 }
