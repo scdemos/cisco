@@ -219,6 +219,20 @@ export default {
     });
     executeTransformers('afterTransform', main, payload);
 
+    // headings descend one level at a time (the source skips levels, e.g. H3 → H5); empty ones go
+    main.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => { if (!h.textContent.trim()) h.remove(); });
+    let last = 0;
+    main.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => {
+      const level = Number(h.tagName[1]);
+      const want = Math.min(level, last + 1);
+      if (want !== level) {
+        const n = document.createElement(`h${want}`);
+        [...h.attributes].forEach((at) => n.setAttribute(at.name, at.value));
+        n.append(...h.childNodes);
+        h.replaceWith(n);
+      }
+      last = want;
+    });
     main.append(meta);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
     // images are served from the site's own DA media (copied by migration-work/media), not cisco.com

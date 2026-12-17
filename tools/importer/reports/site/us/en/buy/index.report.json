@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/buy/index.html",
   "path": "site/us/en/buy/index",
-  "timestamp": "2026-12-17T13:23:57.849Z",
+  "timestamp": "2026-12-17T13:41:09.263Z",
   "title": "​​Buy Cisco Products, Services, and Software​ - Cisco",
   "template": "cisco",
   "blocks": [
@@ -12,5 +12,5 @@
     "cisco-cards",
     "cisco-cards"
   ],
-  "importScript": "27319ae820e4"
+  "importScript": "2d089acfd7b7"
 }

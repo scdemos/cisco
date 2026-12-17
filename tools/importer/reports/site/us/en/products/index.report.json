@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/products/index.html",
   "path": "site/us/en/products/index",
-  "timestamp": "2026-12-17T13:20:51.306Z",
+  "timestamp": "2026-12-17T13:38:03.662Z",
   "title": "Products for Networking, Security, Data Center, and More - Cisco",
   "template": "cisco",
   "blocks": [
@@ -20,5 +20,5 @@
   "fragments": [
     "fragments/start-your-transformation-journey"
   ],
-  "importScript": "27319ae820e4"
+  "importScript": "2d089acfd7b7"
 }
