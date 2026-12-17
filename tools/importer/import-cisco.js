@@ -208,6 +208,7 @@ export default {
   transform: (payload) => {
     const { document, url, params } = payload;
     const main = document.body;
+    params.fragments = [];
     const meta = metadataBlock(document);
 
     executeTransformers('beforeTransform', main, payload);
@@ -237,6 +238,14 @@ export default {
 
     const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, '').replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath === '' ? '/index' : rawPath);
-    return [{ element: main, path, report: { title: document.title, template: 'cisco', blocks: pageBlocks.map((b) => b.name) } }];
+    // shared fragments get the same image rewrite as the page
+    params.fragments.forEach(({ element }) => element.querySelectorAll('img').forEach((img) => {
+      const src = img.getAttribute('src') || '';
+      if (IMAGE_MAP[src]) img.setAttribute('src', IMAGE_MAP[src]);
+    }));
+    return [
+      { element: main, path, report: { title: document.title, template: 'cisco', blocks: pageBlocks.map((b) => b.name) } },
+      ...params.fragments,
+    ];
   },
 };

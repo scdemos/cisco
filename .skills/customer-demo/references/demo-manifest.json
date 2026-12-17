@@ -98,7 +98,8 @@
     "tags": "lists render as pill clouds (browse by tag/category/author, all tags)",
     "page-title": "plain title band: optional icon paragraph above the H1 (simple landing pages: contact, search, insights hub)",
     "social": "links rendered as raised cards (Stay connected)",
-    "head-row": "heading left, lone link paragraph right (e.g. \"Latest news\" ... \"All news\")"
+    "head-row": "heading left, lone link paragraph right (e.g. \"Latest news\" ... \"All news\")",
+    "alert": "thin dark notice band at the top of a page: title, one line of text and a link on one centered row"
   },
   "blocks": {
     "hero": {

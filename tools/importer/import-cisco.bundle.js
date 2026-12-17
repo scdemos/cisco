@@ -63,6 +63,7 @@ var CustomImportScript = (() => {
   ];
   function demoHref(raw) {
     if (!raw || raw.startsWith("#") || /^(mailto|tel|javascript):/i.test(raw)) return raw;
+    if (/^\/(forms|fragments)\//.test(raw)) return `https://main--cisco--scdemos.aem.page${raw}`;
     let url;
     try {
       url = new URL(raw, "https://www.cisco.com/");
@@ -408,6 +409,22 @@ var CustomImportScript = (() => {
       if (sec.textContent.trim() || sec.querySelector("img, table")) return true;
       sec.remove();
       return false;
+    });
+    const REPEATS = { "start your transformation journey": "/fragments/start-your-transformation-journey" };
+    sections.forEach((sec) => {
+      const h = sec.querySelector("h2");
+      const path = h && REPEATS[h.textContent.replace(/\s+/g, " ").trim().toLowerCase()];
+      if (!path || !payload.params) return;
+      const frag = document.createElement("div");
+      frag.append(...[...sec.childNodes].map((n) => n.cloneNode(true)));
+      payload.params.fragments = payload.params.fragments || [];
+      if (!payload.params.fragments.some((f) => f.path === path)) payload.params.fragments.push({ element: frag, path });
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = `https://main--cisco--scdemos.aem.page${path}`;
+      a.textContent = a.href;
+      p.append(a);
+      sec.replaceChildren(p);
     });
     sections.forEach((sec, i) => {
       const styles = [];
@@ -769,6 +786,7 @@ var CustomImportScript = (() => {
     transform: (payload) => {
       const { document, url, params } = payload;
       const main = document.body;
+      params.fragments = [];
       const meta = metadataBlock(document);
       executeTransformers("beforeTransform", main, payload);
       const pageBlocks = findBlocksOnPage(document, PAGE_TEMPLATE);
@@ -800,7 +818,14 @@ var CustomImportScript = (() => {
       });
       const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html?$/, "");
       const path = WebImporter.FileUtils.sanitizePath(rawPath === "" ? "/index" : rawPath);
-      return [{ element: main, path, report: { title: document.title, template: "cisco", blocks: pageBlocks.map((b) => b.name) } }];
+      params.fragments.forEach(({ element }) => element.querySelectorAll("img").forEach((img) => {
+        const src = img.getAttribute("src") || "";
+        if (cisco_image_map_default[src]) img.setAttribute("src", cisco_image_map_default[src]);
+      }));
+      return [
+        { element: main, path, report: { title: document.title, template: "cisco", blocks: pageBlocks.map((b) => b.name) } },
+        ...params.fragments
+      ];
     }
   };
   return __toCommonJS(import_cisco_exports);

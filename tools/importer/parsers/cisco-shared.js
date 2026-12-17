@@ -13,6 +13,8 @@ const SCOPE = [
 /** Demo path for a Cisco link: in-scope pages become site paths, the rest stay on cisco.com. */
 export function demoHref(raw) {
   if (!raw || raw.startsWith('#') || /^(mailto|tel|javascript):/i.test(raw)) return raw;
+  // the site's own form sheets and fragments (the importer would resolve them on cisco.com)
+  if (/^\/(forms|fragments)\//.test(raw)) return `https://main--cisco--scdemos.aem.page${raw}`;
   let url;
   try { url = new URL(raw, 'https://www.cisco.com/'); } catch (e) { return raw; }
   if (!/(^|\.)cisco\.com$/.test(url.hostname) || url.hostname !== 'www.cisco.com') return url.href;
