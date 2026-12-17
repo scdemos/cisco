@@ -12,6 +12,7 @@ import tilesParser from './parsers/cisco-tiles.js';
 import statsParser from './parsers/cisco-stats.js';
 import cleanupTransformer from './transformers/cisco-cleanup.js';
 import sectionsTransformer from './transformers/cisco-sections.js';
+import IMAGE_MAP from './cisco-image-map.json';
 
 const PAGE_TEMPLATE = {
   name: 'cisco',
@@ -48,6 +49,7 @@ const SITE_METADATA = [
   ['footer-style', 'light, inline'],
   ['color-scheme', 'light'],
   ['social-share', 'off'],
+  ['peek', 'off'],
 ];
 
 function executeTransformers(hookName, element, payload) {
@@ -214,6 +216,20 @@ export default {
 
     main.append(meta);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+    // images are served from the site's own DA media (copied by migration-work/media), not cisco.com
+    main.querySelectorAll('img').forEach((img) => {
+      const src = img.getAttribute('src') || '';
+      let abs = src;
+      try { abs = new URL(src, 'https://www.cisco.com/').href; } catch (e) { /* keep */ }
+      let mapped = IMAGE_MAP[src] || IMAGE_MAP[abs];
+      if (!mapped) {
+        // same asset on another cisco host (www / www-cloud)
+        const path = abs.replace(/^https?:\/\/[^/]+/, '');
+        const key = Object.keys(IMAGE_MAP).find((k) => /cisco\.com\//.test(k) && k.replace(/^https?:\/\/[^/]+/, '') === path);
+        if (key) mapped = IMAGE_MAP[key];
+      }
+      if (mapped) img.setAttribute('src', mapped);
+    });
 
     const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, '').replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath === '' ? '/index' : rawPath);

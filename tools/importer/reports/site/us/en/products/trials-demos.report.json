@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/products/trials-demos.html",
   "path": "site/us/en/products/trials-demos",
-  "timestamp": "2026-12-16T17:37:15.141Z",
+  "timestamp": "2026-12-17T07:51:16.751Z",
   "title": "Trials and Demos - Cisco",
   "template": "cisco",
   "blocks": [
@@ -11,5 +11,5 @@
     "cisco-cards",
     "cisco-cards"
   ],
-  "importScript": "14e85d53965e"
+  "importScript": "1bed9f595950"
 }

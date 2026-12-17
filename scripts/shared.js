@@ -14,21 +14,29 @@ export function withTimeout(promise, timeout, fallback = null) {
  * Anything before it (e.g. a content folder such as /drafts/frescopa) is part of the root.
  * @returns {{ lang: string, root: string, base: string, segments: string[] }}
  */
+/** Country codes that are not also language codes: in a /xx/yy/ pair they mark the region. */
+const REGION_ONLY = ['us', 'gb', 'uk', 'au', 'jp', 'cn', 'kr', 'br', 'mx', 'ch', 'at', 'be', 'sg', 'nz', 'za', 'ie', 'hk', 'tw', 'ae', 'in', 'dk', 'se'];
+
 export function getMarket() {
   const { pathname } = window.location;
   /* /{region}/{lang}/ paths (e.g. /site/us/en/): two 2-letter segments in a row, the second is the
      language and the market root includes both */
   const regional = pathname.match(/^(.*?)\/([a-z]{2})\/([a-z]{2})(?:\/|$)/);
-  const m = regional
-    ? [regional[0], regional[1], regional[3], `/${regional[2]}`]
-    : pathname.match(/^(.*?)\/([a-z]{2})(?:\/|$)/);
+  /* the pair is /{region}/{lang}/ unless the second one can only be a region (/c/en/us/) */
+  const langFirst = regional && REGION_ONLY.includes(regional[3]) && !REGION_ONLY.includes(regional[2]);
+  let m = pathname.match(/^(.*?)\/([a-z]{2})(?:\/|$)/);
+  if (regional) {
+    m = langFirst
+      ? [regional[0], `${regional[1]}`, regional[2], '', `/${regional[3]}`]
+      : [regional[0], regional[1], regional[3], `/${regional[2]}`];
+  }
   if (!m) {
     return {
       lang: 'en', root: '/en/', base: '', segments: pathname.split('/').filter(Boolean),
     };
   }
-  const [, base, lang, region = ''] = m;
-  const root = `${base}${region}/${lang}/`;
+  const [, base, lang, region = '', after = ''] = m;
+  const root = `${base}${region}/${lang}${after}/`;
   return {
     lang, root, base, segments: pathname.slice(root.length).split('/').filter(Boolean),
   };
