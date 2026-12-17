@@ -8,7 +8,7 @@ const REMOVE = [
   '#onetrust-consent-sdk', '[id*=onetrust]', '[class*=cookie]', '[class*=chatbot]', '[class*=chat-launcher]',
   '.backtotop', '.cds-c-secondarynav', '.cds-c-jumplinks__wrapper', '.lightboxdialog', '[class*=lightbox]',
   '.vjs-control-bar', '.vjs-loading-spinner', '.vjs-text-track-display', '.vjs-title-bar', '.vjs-big-play-button',
-  '.cds-c-brightcove__button', '.cds-c-container-box__image-wrapper', '.cds-c-alerts',
+  '.cds-c-brightcove__button', '.cds-c-container-box__image-wrapper',
   '.cds-c-media-carousel__pagination', '[data-x-hidden]', 'svg', 'video', 'a[href^="#fw-c-"]',
   '.cmp-breadcrumb', '.breadcrumb', '[class*=brightcove__trt]', '.cds-c-brightcove__play',
 ];

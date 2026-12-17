@@ -794,6 +794,7 @@ main > .section.flame {
   color: var(--white);
 }
 
+
 main > .section.center > .default-content-wrapper,
 main > .section.center :where(.section-layout-column) > .default-content-wrapper {
   text-align: center;
@@ -1046,8 +1047,8 @@ body:has(main .library-metadata) > :is(header, footer) {
    the announce bar below it (no layout shift) */
 :root:has(meta[name='nav-layout'][content='stacked' i]) {
   --utility-h: 0rem;
-  --header-h: 4.5rem;
-  --announce-h: 3.25rem;
+  --header-h: 3.625rem;
+  --announce-h: 0rem;
   --chrome-h: calc(var(--announce-h) + var(--utility-h) + var(--header-h));
 }
 
@@ -1066,6 +1067,58 @@ body:has(main .library-metadata) > :is(header, footer) {
 }
 
 /* stylelint-disable no-descending-specificity -- each style targets its own section class */
+
+/* alert: a thin dark notice band (title, one line of text, a link) at the top of a page */
+main > .section.alert {
+  padding-block: var(--gap-s);
+  background: var(--ink-900);
+  color: var(--white);
+  font-size: var(--step-n1);
+  text-align: center;
+
+  --color-text: var(--white);
+  --color-text-strong: var(--white);
+  --color-text-muted: rgb(255 255 255 / 85%);
+  --color-link: var(--white);
+  --color-link-hover: var(--white);
+}
+
+main > .section.alert > .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--gap-3xs) var(--gap-s);
+}
+
+main > .section.alert :is(h2, p) {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+main > .section.alert h2 {
+  max-width: none;
+  font-weight: var(--weight-semibold);
+}
+
+main > .section.alert > .default-content-wrapper > p:not(.button-container) {
+  max-width: none;
+  color: var(--color-text-muted);
+  font-size: inherit;
+}
+
+main > .section.alert a:any-link {
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+main > .section.alert .button-container,
+main > .section.alert a.button:any-link {
+  margin: 0;
+  font-size: inherit;
+}
+
 
 /* band: full-bleed colour band with light text (default ink; band-green | band-purple | band-blue).
    A lone image paragraph fills the right edge from 900px. A following `overlap` section pulls

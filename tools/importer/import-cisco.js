@@ -10,6 +10,7 @@ import cardsParser from './parsers/cisco-cards.js';
 import logosParser from './parsers/cisco-logos.js';
 import tilesParser from './parsers/cisco-tiles.js';
 import statsParser from './parsers/cisco-stats.js';
+import alertParser from './parsers/cisco-alert.js';
 import cleanupTransformer from './transformers/cisco-cleanup.js';
 import sectionsTransformer from './transformers/cisco-sections.js';
 import IMAGE_MAP from './cisco-image-map.json';
@@ -17,6 +18,7 @@ import IMAGE_MAP from './cisco-image-map.json';
 const PAGE_TEMPLATE = {
   name: 'cisco',
   blocks: [
+    { name: 'cisco-alert', instances: ['.cds-c-alerts'] },
     { name: 'cisco-hero', instances: ['.cds-c-text-overlay', '.cds-c-hero'] },
     { name: 'cisco-carousel', instances: ['.cds-c-media-carousel'] },
     { name: 'cisco-accordion', instances: ['cds-features-accordion', '.cmp-accordion:not([data-x-tabbed])'] },
@@ -39,6 +41,7 @@ const parsers = {
   'cisco-logos': logosParser,
   'cisco-tiles': tilesParser,
   'cisco-stats': statsParser,
+  'cisco-alert': alertParser,
 };
 const transformers = [cleanupTransformer, sectionsTransformer];
 
@@ -164,6 +167,7 @@ async function onLoad({ document }) {
       if (heading && win.getComputedStyle(heading).textAlign === 'center') wrap.dataset.xAlign = 'center';
     } else if (prevTone) wrap.dataset.xTone = prevTone;
     prevTone = wrap.dataset.xTone || '';
+    if (sec.querySelector('.cds-c-alerts')) wrap.dataset.xStyle = 'alert';
     sec.before(wrap);
     wrap.append(sec);
   });

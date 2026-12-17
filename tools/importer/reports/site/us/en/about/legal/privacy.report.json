@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/about/legal/privacy.html",
   "path": "site/us/en/about/legal/privacy",
-  "timestamp": "2026-12-17T07:53:49.699Z",
+  "timestamp": "2026-12-17T08:38:37.999Z",
   "title": "Cisco Privacy Statement - Cisco",
   "template": "cisco",
   "blocks": [
     "cisco-columns",
     "cisco-cards"
   ],
-  "importScript": "1bed9f595950"
+  "importScript": "5a10475a91f4"
 }

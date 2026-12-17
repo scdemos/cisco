@@ -287,6 +287,34 @@ var CustomImportScript = (() => {
     element.replaceWith(WebImporter.Blocks.createBlock(document, { name: "Stats", cells }));
   }
 
+  // tools/importer/parsers/cisco-alert.js
+  function parse10(element, { document }) {
+    const title = element.querySelector("h2, h3, .cmp-teaser__title");
+    const desc = element.querySelector(".cmp-teaser__description");
+    const link = element.querySelector("a[href]");
+    const frag = document.createElement("div");
+    if (title) {
+      const h = document.createElement("h2");
+      h.textContent = title.textContent.replace(/\s+/g, " ").trim();
+      frag.append(h);
+    }
+    const descText = desc == null ? void 0 : desc.textContent.replace(/\s+/g, " ").trim();
+    if (descText) {
+      const p = document.createElement("p");
+      p.textContent = descText;
+      frag.append(p);
+    }
+    if (link) {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = demoHref(link.getAttribute("href"));
+      a.textContent = link.textContent.replace(/\s+/g, " ").trim();
+      p.append(a);
+      frag.append(p);
+    }
+    element.replaceWith(frag);
+  }
+
   // tools/importer/transformers/cisco-cleanup.js
   var REMOVE = [
     "script",
@@ -315,7 +343,6 @@ var CustomImportScript = (() => {
     ".vjs-big-play-button",
     ".cds-c-brightcove__button",
     ".cds-c-container-box__image-wrapper",
-    ".cds-c-alerts",
     ".cds-c-media-carousel__pagination",
     "[data-x-hidden]",
     "svg",
@@ -384,8 +411,9 @@ var CustomImportScript = (() => {
     });
     sections.forEach((sec, i) => {
       const styles = [];
-      if (sec.dataset.xTone === "dark") styles.push("ink");
-      if (sec.dataset.xAlign === "center") styles.push("center");
+      if (sec.dataset.xStyle) styles.push(sec.dataset.xStyle);
+      else if (sec.dataset.xTone === "dark") styles.push("ink");
+      if (sec.dataset.xAlign === "center" && !sec.dataset.xStyle) styles.push("center");
       const tabs = [...sec.querySelectorAll("[data-x-tab]")];
       const m = meta(styles);
       if (tabs.length) {
@@ -550,6 +578,7 @@ var CustomImportScript = (() => {
   var PAGE_TEMPLATE = {
     name: "cisco",
     blocks: [
+      { name: "cisco-alert", instances: [".cds-c-alerts"] },
       { name: "cisco-hero", instances: [".cds-c-text-overlay", ".cds-c-hero"] },
       { name: "cisco-carousel", instances: [".cds-c-media-carousel"] },
       { name: "cisco-accordion", instances: ["cds-features-accordion", ".cmp-accordion:not([data-x-tabbed])"] },
@@ -570,7 +599,8 @@ var CustomImportScript = (() => {
     "cisco-cards": parse6,
     "cisco-logos": parse7,
     "cisco-tiles": parse8,
-    "cisco-stats": parse9
+    "cisco-stats": parse9,
+    "cisco-alert": parse10
   };
   var transformers = [transform, transform2];
   var SITE_METADATA = [
@@ -697,6 +727,7 @@ var CustomImportScript = (() => {
           if (heading && win.getComputedStyle(heading).textAlign === "center") wrap.dataset.xAlign = "center";
         } else if (prevTone) wrap.dataset.xTone = prevTone;
         prevTone = wrap.dataset.xTone || "";
+        if (sec.querySelector(".cds-c-alerts")) wrap.dataset.xStyle = "alert";
         sec.before(wrap);
         wrap.append(sec);
       });

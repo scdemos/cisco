@@ -19,6 +19,13 @@
   cursor: pointer;
 }
 
+.accordion .accordion-item-label > :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
 .accordion .accordion-item-label::-webkit-details-marker {
   display: none;
 }

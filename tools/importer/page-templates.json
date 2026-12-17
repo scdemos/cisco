@@ -5,6 +5,7 @@
       "description": "Cisco.com pages built from cds/muse components, mapped onto the base block library",
       "urls": [],
       "blocks": [
+        { "name": "cisco-alert", "instances": [".cds-c-alerts"] },
         { "name": "cisco-hero", "instances": [".cds-c-text-overlay", ".cds-c-hero"] },
         { "name": "cisco-carousel", "instances": [".cds-c-media-carousel"] },
         { "name": "cisco-accordion", "instances": ["cds-features-accordion", ".cmp-accordion:not([data-x-tabbed])"] },

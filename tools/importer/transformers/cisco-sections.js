@@ -22,8 +22,9 @@ export default function transform(hookName, element, payload) {
   });
   sections.forEach((sec, i) => {
     const styles = [];
-    if (sec.dataset.xTone === 'dark') styles.push('ink');
-    if (sec.dataset.xAlign === 'center') styles.push('center');
+    if (sec.dataset.xStyle) styles.push(sec.dataset.xStyle);
+    else if (sec.dataset.xTone === 'dark') styles.push('ink');
+    if (sec.dataset.xAlign === 'center' && !sec.dataset.xStyle) styles.push('center');
     const tabs = [...sec.querySelectorAll('[data-x-tab]')];
     const m = meta(styles);
     if (tabs.length) {

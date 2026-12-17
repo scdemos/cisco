@@ -1,12 +1,12 @@
 {
-  "preferencesLink": "Cookie preferences",
+  "preferencesLink": "Cookies / Do not sell or share my personal data",
   "banner": {
     "consentModal": {
-      "title": "We use cookies",
-      "description": "We use cookies to measure how the site is used and to show content that fits your interests. You can accept all, keep only the necessary ones, or choose for yourself.",
+      "title": "Cookies",
+      "description": "By continuing to use our website, you acknowledge the use of cookies. <a href=\"/site/us/en/about/legal/privacy\">Privacy Statement</a>",
       "acceptAllBtn": "Accept all",
       "acceptNecessaryBtn": "Necessary only",
-      "showPreferencesBtn": "Manage preferences"
+      "showPreferencesBtn": "Change Settings"
     },
     "preferencesModal": {
       "title": "Cookie preferences",

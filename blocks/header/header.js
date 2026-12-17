@@ -430,8 +430,10 @@ export default async function decorate(block) {
      text, else the `site-name` metadata */
   const mark = brandMark(brandSec, 'header-logo');
   if (mark) brand.append(mark);
-  const wordmark = brandLink?.textContent.trim() || getMetadata('site-name');
+  /* a logo with an empty brand link is the wordmark itself: the site name only labels it */
+  const wordmark = brandLink?.textContent.trim() || (mark ? '' : getMetadata('site-name'));
   if (wordmark) brand.append(createTag('span', labels.home ? { 'aria-hidden': 'true' } : {}, wordmark));
+  else if (mark && !labels.home && getMetadata('site-name')) brand.setAttribute('aria-label', getMetadata('site-name'));
   if (rail) {
     /* square brand mark above the rail: authored `:rail-mark:` icon, else the logo */
     const railMark = brandMark(brandSec, 'header-rail-logo', 'rail-mark') || brandMark(brandSec, 'header-rail-logo');

@@ -451,17 +451,17 @@ main > .section > .hero-wrapper:has(> .hero.banner) {
   --color-bg: var(--ink-950);
   --color-text: var(--stone-100);
   --color-text-strong: var(--white);
-  --color-text-muted: #b4b6c6;
+  --color-text-muted: var(--stone-300);
   --color-border: rgb(255 255 255 / 25%);
   --color-border-strong: rgb(255 255 255 / 55%);
-  --color-accent-fill: var(--flame-400);
-  --color-accent-fill-hover: #ff9466;
+  --color-accent-fill: var(--white);
+  --color-accent-fill-hover: var(--stone-200);
   --color-accent-glow: color-mix(in srgb, var(--flame-400) 35%, transparent);
-  --color-on-accent: var(--ink-1000);
-  --color-accent-text: var(--flame-400);
-  --color-accent-hover: #ff9466;
-  --color-link: var(--flame-400);
-  --color-link-hover: #ff9466;
+  --color-on-accent: var(--ink-900);
+  --color-accent-text: var(--white);
+  --color-accent-hover: var(--stone-200);
+  --color-link: var(--white);
+  --color-link-hover: var(--stone-200);
   --color-focus: var(--volt-400);
   --focus-ring: 0 0 0 var(--focus-offset) var(--color-bg), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--color-focus);
 

@@ -625,7 +625,7 @@ header:has(> .header) {
   transition: transform var(--duration-2) var(--ease-out);
 }
 
-.header .header-drawer nav details[open] summary .chrome-icon {
+.header .header-drawer nav details[open] > summary .chrome-icon {
   transform: rotate(180deg);
 }
 
@@ -1048,6 +1048,14 @@ body.nav-layout-rail {
     font-weight: var(--weight-regular);
   }
 
+  .header .header-utility .chrome-market-code {
+    display: none;
+  }
+
+  .header .header-utility .chrome-market-label {
+    display: inline;
+  }
+
   .header .header-utility .chrome-market summary:hover {
     background: none;
   }
@@ -1201,6 +1209,7 @@ body.nav-layout-rail {
    ========================================================================== */
 header:has(> .header.nav-layout-stacked) {
   position: relative;
+  top: auto;
 }
 
 .header.nav-layout-stacked .nav-wrapper {
@@ -1266,6 +1275,19 @@ header:has(> .header.nav-layout-stacked) {
 
 .header.nav-layout-stacked .header-theme {
   display: none;
+}
+
+/* search after the CTA, as on the original */
+.header.nav-layout-stacked .header-actions .header-cta {
+  order: 1;
+}
+
+.header.nav-layout-stacked .header-actions .header-search {
+  order: 2;
+}
+
+.header.nav-layout-stacked .header-actions .header-menu {
+  order: 3;
 }
 
 .header.nav-layout-stacked .header-mega {

@@ -20,7 +20,14 @@ export default function decorate(block) {
     details.className = 'accordion-item';
     const summary = document.createElement('summary');
     summary.className = 'accordion-item-label';
-    summary.append(...(titleCell?.childNodes || []));
+    /* the label is a heading (outline and screen readers), unless the author already made it one */
+    const authored = titleCell?.querySelector('h2, h3, h4, h5, h6');
+    if (authored) summary.append(authored);
+    else {
+      const heading = document.createElement('h3');
+      heading.append(...(titleCell?.childNodes || []));
+      summary.append(heading);
+    }
     const body = document.createElement('div');
     body.className = 'accordion-item-body';
     if (bodyCell) body.append(...bodyCell.childNodes);

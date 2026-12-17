@@ -2,10 +2,11 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/products/index.html",
   "path": "site/us/en/products/index",
-  "timestamp": "2026-12-17T07:47:00.324Z",
+  "timestamp": "2026-12-17T08:31:43.540Z",
   "title": "Products for Networking, Security, Data Center, and More - Cisco",
   "template": "cisco",
   "blocks": [
+    "cisco-alert",
     "cisco-hero",
     "cisco-columns",
     "cisco-cards",
@@ -16,5 +17,5 @@
     "cisco-cards",
     "cisco-cards"
   ],
-  "importScript": "1bed9f595950"
+  "importScript": "5a10475a91f4"
 }

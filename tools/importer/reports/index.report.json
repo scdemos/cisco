@@ -2,10 +2,11 @@
   "status": "success",
   "url": "https://www.cisco.com/",
   "path": "index",
-  "timestamp": "2026-12-17T07:46:22.359Z",
+  "timestamp": "2026-12-17T08:31:05.742Z",
   "title": "AI Infrastructure, Secure Networking, and Software Solutions - Cisco",
   "template": "cisco",
   "blocks": [
+    "cisco-alert",
     "cisco-hero",
     "cisco-carousel",
     "cisco-accordion",
@@ -15,5 +16,5 @@
     "cisco-tiles",
     "cisco-stats"
   ],
-  "importScript": "1bed9f595950"
+  "importScript": "5a10475a91f4"
 }

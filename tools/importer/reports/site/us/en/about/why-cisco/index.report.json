@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.cisco.com/site/us/en/about/why-cisco/index.html",
   "path": "site/us/en/about/why-cisco/index",
-  "timestamp": "2026-12-17T07:49:25.839Z",
+  "timestamp": "2026-12-17T08:34:13.863Z",
   "title": "Why Customers Choose Cisco - Cisco",
   "template": "cisco",
   "blocks": [
@@ -11,5 +11,5 @@
     "cisco-cards",
     "cisco-cards"
   ],
-  "importScript": "1bed9f595950"
+  "importScript": "5a10475a91f4"
 }
