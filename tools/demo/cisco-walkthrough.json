@@ -1,0 +1,73 @@
+{
+  "topbarTitle": "Cisco on AEM Edge Delivery Services",
+  "topbarSubtitle": "cisco.com rebuilt on the demo base: same pages, same words, authored in Document Authoring",
+  "slides": [
+    {
+      "eyebrowLabel": "The site",
+      "slideTitle": "cisco.com, rebuilt",
+      "leadParagraph": "Home, the five top-nav hubs, How to buy, Partners, Trials and demos, Contact, About, a product page and the privacy page, with Cisco's own copy, images, header and footer.",
+      "bulletPoints": [
+        "Two-row header with grouped mega menus, as on cisco.com",
+        "Per-page alert band, hero, tabs, accordions, carousels and card grids",
+        "Light footer with quick links, legal links and social icons"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Home", "url": "https://main--cisco--scdemos.aem.page/" },
+        { "buttonText": "Products", "url": "https://main--cisco--scdemos.aem.page/site/us/en/products/" },
+        { "buttonText": "Original", "url": "https://www.cisco.com/" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Authoring",
+      "slideTitle": "Edit a page in Document Authoring",
+      "leadParagraph": "Every page is a document: headings, text and tables that become blocks. Change a headline, preview, publish.",
+      "bulletPoints": [
+        "Open the home page in DA and change the hero headline",
+        "Preview from the Sidekick, then publish",
+        "The header and footer are documents too: /fragments/nav and /fragments/footer"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Home in DA", "url": "https://da.live/edit#/scdemos/cisco/index" },
+        { "buttonText": "Navigation in DA", "url": "https://da.live/edit#/scdemos/cisco/fragments/nav" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Block library",
+      "slideTitle": "Build a new page from the library",
+      "leadParagraph": "The Library panel in DA lists the blocks this site uses, including the ones added for Cisco: accordion (with images), card icons, the story carousel and the alert band.",
+      "bulletPoints": [
+        "Insert a block, fill in the table, preview",
+        "Section styles (dark band, centered, alert) are one line of section metadata"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Open DA", "url": "https://da.live/#/scdemos/cisco" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Performance",
+      "slideTitle": "Fast by default",
+      "leadParagraph": "Edge Delivery serves pre-rendered HTML from the CDN, loads only the blocks a page uses and optimizes every image.",
+      "bulletPoints": [
+        "Run PageSpeed Insights on the home page",
+        "Compare with the original side by side"
+      ],
+      "openInBrowser": [
+        { "buttonText": "PageSpeed Insights", "url": "https://pagespeed.web.dev/analysis?url=https://main--cisco--scdemos.aem.live/" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Search and consent",
+      "slideTitle": "Site search and cookie consent",
+      "leadParagraph": "The header search opens a results page fed by the site's query index. The cookie banner uses Cisco's wording; analytics only run after consent.",
+      "openInBrowser": [
+        { "buttonText": "Search for switches", "url": "https://main--cisco--scdemos.aem.page/search?q=switches" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Next",
+      "slideTitle": "Add an experiment or a campaign",
+      "leadParagraph": "Experiments and campaigns are page metadata: add Experiment and Experiment Variants (a challenger page) to test a new hero, or a Campaign row for a campaign version. Nothing is set up by default.",
+      "keyTakeaways": "Same content, faster site, authors in control."
+    }
+  ]
+}
